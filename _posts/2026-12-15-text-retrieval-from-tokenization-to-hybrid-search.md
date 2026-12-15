@@ -223,7 +223,6 @@ featured: false
   <a href="#lessons">Lessons</a>
 </div><!-- /.tr-sidebar-inner -->
 </aside>
-<button class="tr-fab" id="tr-open-btn" title="Open panel">☰ Contents</button>
 <div class="tr-content">
 
 <!-- ═══════════════════════════════════════════════════════════ -->
@@ -1177,6 +1176,7 @@ featured: false
 
 </div><!-- /.tr-content -->
 </div><!-- /.tr-layout -->
+<button class="tr-fab" id="tr-open-btn" title="Open panel">☰ Contents</button>
 </div><!-- /.tr-wrap -->
 
 <script>
