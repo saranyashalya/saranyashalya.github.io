@@ -2,6 +2,7 @@
 {% assign about_page = site.pages | where: 'permalink', '/' | first %}
 
 <aside id="sidebar" class="sidebar">
+  <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" title="Collapse sidebar" aria-label="Collapse sidebar">‹‹</button>
   <div class="sidebar-inner">
     <!-- Profile block -->
     <div class="sidebar-profile">
@@ -81,6 +82,11 @@
   </div>
 </aside>
 
+<!-- Desktop reopen tab (shown when sidebar is collapsed) -->
+<button class="sidebar-reopen-tab" id="sidebar-reopen-tab" title="Expand sidebar" aria-label="Expand sidebar">
+  ›› Menu
+</button>
+
 <!-- Mobile sidebar toggle (shown only on small screens) -->
 <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">
   <i class="fa-solid fa-bars"></i>
@@ -93,3 +99,30 @@
     </div>
   </progress>
 {% endif %}
+
+<script>
+(function () {
+  var collapseBtn = document.getElementById('sidebar-collapse-btn');
+  var reopenTab   = document.getElementById('sidebar-reopen-tab');
+  var COLLAPSED   = 'sidebar-collapsed';
+
+  function setSidebar(collapse) {
+    if (collapse) {
+      document.body.classList.add(COLLAPSED);
+    } else {
+      document.body.classList.remove(COLLAPSED);
+    }
+    try { localStorage.setItem('sidebar-state', collapse ? 'collapsed' : 'open'); } catch (e) {}
+  }
+
+  // Restore saved state
+  try {
+    if (localStorage.getItem('sidebar-state') === 'collapsed') {
+      setSidebar(true);
+    }
+  } catch (e) {}
+
+  if (collapseBtn) { collapseBtn.addEventListener('click', function () { setSidebar(true); }); }
+  if (reopenTab)   { reopenTab.addEventListener('click',   function () { setSidebar(false); }); }
+})();
+</script>

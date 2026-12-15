@@ -200,12 +200,91 @@ body.has-sidebar {
   }
 }
 
+/* ----- Desktop collapse button (chevron at top-right of sidebar) ----- */
+.sidebar-collapse-btn {
+  display: none;    // only shown on desktop via media query below
+  position: absolute;
+  top: 1rem;
+  right: 0.75rem;
+  background: var(--global-bg-color);
+  border: 1px solid var(--global-divider-color);
+  color: var(--global-text-color-light);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+  }
+}
+
+/* Reopen tab — fixed at left edge, visible when sidebar is collapsed */
+.sidebar-reopen-tab {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  z-index: 1100;
+  background: var(--global-surface-color, var(--global-bg-color));
+  border: 1px solid var(--global-divider-color);
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+  color: var(--global-text-color-light);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.9rem 0.4rem;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+
+  &:hover {
+    color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+  }
+}
+
+/* Desktop collapsed state */
+body.sidebar-collapsed {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .sidebar-reopen-tab {
+    display: flex;
+  }
+}
+
+/* Show collapse button only on desktop */
+@media (min-width: $sidebar-breakpoint + 1px) {
+  .sidebar-collapse-btn {
+    display: flex;
+  }
+}
+
 /* ----- Main content area shifts to make room for the sidebar ----- */
 .main-content {
   margin-left: $sidebar-width;
   min-height: 100vh;
   padding: 2.5rem 3rem;
   background-color: var(--global-bg-color);
+  transition: margin-left 0.25s ease;
 
   .container {
     max-width: none !important;
