@@ -20,13 +20,27 @@ featured: false
   .tr-wrap p { color: var(--tr-text); margin: 0 0 1rem; line-height: 1.75; }
 
   /* Layout */
-  .tr-layout { display: grid; grid-template-columns: 210px 1fr; gap: 2.5rem; }
-  .tr-sidebar { position: sticky; top: 5rem; align-self: start; height: calc(100vh - 6rem); overflow-y: auto; }
+  .tr-layout { display: grid; grid-template-columns: 210px 1fr; gap: 2.5rem; transition: grid-template-columns 0.3s ease; }
+  .tr-layout.tr-sidebar-hidden { grid-template-columns: 0px 1fr; gap: 0; }
+  .tr-sidebar { position: sticky; top: 5rem; align-self: start; height: calc(100vh - 6rem); overflow: hidden; transition: opacity 0.25s ease, width 0.3s ease; width: 210px; }
+  .tr-layout.tr-sidebar-hidden .tr-sidebar { opacity: 0; pointer-events: none; width: 0; }
+  .tr-sidebar-inner { width: 210px; overflow-y: auto; height: 100%; }
   .tr-sidebar-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tr-muted); margin-bottom: 0.75rem; }
   .tr-sidebar a { display: block; padding: 0.35rem 0.75rem; border-left: 2px solid transparent; color: var(--tr-text2); text-decoration: none; font-size: 0.78rem; font-weight: 500; transition: all 0.2s; border-radius: 0 4px 4px 0; }
   .tr-sidebar a:hover { color: var(--tr-blue); border-left-color: var(--tr-blue); background: rgba(88,166,255,0.05); text-decoration: none; }
   .tr-sidebar a.active { color: var(--tr-blue); border-left-color: var(--tr-blue); font-weight: 600; background: rgba(88,166,255,0.08); }
-  @media (max-width: 1000px) { .tr-layout { grid-template-columns: 1fr; } .tr-sidebar { display: none; } }
+
+  /* Sidebar toggle button (inside sidebar, top) */
+  .tr-sidebar-toggle { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .tr-toggle-btn { background: var(--tr-card); border: 1px solid var(--tr-border); border-radius: 6px; color: var(--tr-text2); cursor: pointer; font-size: 0.75rem; padding: 0.3rem 0.6rem; display: flex; align-items: center; gap: 0.4rem; transition: all 0.2s; white-space: nowrap; }
+  .tr-toggle-btn:hover { border-color: var(--tr-blue); color: var(--tr-blue); }
+
+  /* Floating reopen button (shown when sidebar is hidden) */
+  .tr-fab { position: fixed; top: 6rem; left: 1rem; z-index: 100; background: var(--tr-card); border: 1px solid var(--tr-border); border-radius: 8px; color: var(--tr-text2); cursor: pointer; padding: 0.45rem 0.7rem; font-size: 0.75rem; display: none; align-items: center; gap: 0.4rem; box-shadow: 0 2px 8px rgba(0,0,0,0.4); transition: all 0.2s; }
+  .tr-fab:hover { border-color: var(--tr-blue); color: var(--tr-blue); }
+  .tr-fab.visible { display: flex; }
+
+  @media (max-width: 1000px) { .tr-layout { grid-template-columns: 1fr; } .tr-sidebar { display: none; } .tr-fab { display: none !important; } }
 
   /* Hero */
   .tr-hero { margin-bottom: 3.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--tr-border); }
@@ -182,7 +196,11 @@ featured: false
 <!-- Layout -->
 <div class="tr-layout">
 <aside class="tr-sidebar">
-  <div class="tr-sidebar-label">On this page</div>
+<div class="tr-sidebar-inner">
+  <div class="tr-sidebar-toggle">
+    <span class="tr-sidebar-label" style="margin:0;">On this page</span>
+    <button class="tr-toggle-btn" id="tr-close-btn" title="Close panel">✕ Close</button>
+  </div>
   <a href="#problem">The Core Problem</a>
   <a href="#timeline">50-Year Timeline</a>
   <a href="#preproc">Tokenization</a>
@@ -203,7 +221,9 @@ featured: false
   <a href="#eval">Evaluation</a>
   <a href="#state">State of the Art</a>
   <a href="#lessons">Lessons</a>
+</div><!-- /.tr-sidebar-inner -->
 </aside>
+<button class="tr-fab" id="tr-open-btn" title="Open panel">☰ Contents</button>
 <div class="tr-content">
 
 <!-- ═══════════════════════════════════════════════════════════ -->
@@ -1250,6 +1270,33 @@ featured: false
       '<div class="tr-exp-meta">'+metaHtml+'</div>';
   };
   window.trShowVar(0);
+})();
+
+// Sidebar toggle
+(function(){
+  var layout   = document.querySelector('.tr-layout');
+  var closeBtn = document.getElementById('tr-close-btn');
+  var openBtn  = document.getElementById('tr-open-btn');
+  var HIDDEN   = 'tr-sidebar-hidden';
+
+  function setSidebar(hide){
+    if(hide){
+      layout.classList.add(HIDDEN);
+      if(openBtn) openBtn.classList.add('visible');
+    } else {
+      layout.classList.remove(HIDDEN);
+      if(openBtn) openBtn.classList.remove('visible');
+    }
+    try { localStorage.setItem('tr-sidebar', hide ? '0' : '1'); } catch(e){}
+  }
+
+  // Restore from localStorage
+  try {
+    if(localStorage.getItem('tr-sidebar') === '0'){ setSidebar(true); }
+  } catch(e){}
+
+  if(closeBtn){ closeBtn.addEventListener('click', function(){ setSidebar(true); }); }
+  if(openBtn){  openBtn.addEventListener('click',  function(){ setSidebar(false); }); }
 })();
 
 document.addEventListener('DOMContentLoaded', function(){
