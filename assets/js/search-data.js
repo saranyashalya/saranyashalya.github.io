@@ -44,7 +44,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-every-agent-is-a-bet-the-tradeoffs-that-decide-whether-it-ships",
+        },{id: "post-text-retrieval-from-tokenization-to-hybrid-reasoning-aware-search",
+        
+          title: "Text Retrieval: From Tokenization to Hybrid, Reasoning-Aware Search",
+        
+        description: "A complete field guide to 50 years of text retrieval — from Boolean IR and BM25 to dense bi-encoders, ColBERT, SPLADE, hybrid pipelines, LLM rerankers, and RAG. With formulas and a head-to-head comparison of every approach.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/text-retrieval-from-tokenization-to-hybrid-search/";
+          
+        },
+      },{id: "post-every-agent-is-a-bet-the-tradeoffs-that-decide-whether-it-ships",
         
           title: "Every Agent Is a Bet: The Tradeoffs That Decide Whether It Ships",
         
